@@ -1,6 +1,9 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { Link } from 'react-router-dom';
+import AboutUs from './AboutUs';
+import ManageWardrobeCTA from './ManageWardrobeCTA';
 import { 
   Package, 
   MessageCircle, 
@@ -19,6 +22,18 @@ import {
 
 export default function AuthenticatedHomePage() {
   const { user } = useAuth();
+  const location = useLocation();
+
+  useEffect(() => {
+    if (location.hash === '#about') {
+      setTimeout(() => {
+        const el = document.getElementById('about');
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 0);
+    }
+  }, [location]);
 
   return (
     <div style={{ background: '#f8f9fa', minHeight: '100vh' }}>
@@ -240,6 +255,9 @@ export default function AuthenticatedHomePage() {
           </div>
         </div>
       </section>
+
+      {/* Manage Wardrobe CTA */}
+      <ManageWardrobeCTA />
 
       {/* My Orders Section - Shein Style */}
       <section style={{
@@ -523,6 +541,9 @@ export default function AuthenticatedHomePage() {
           </div>
         </div>
       </section>
+
+      {/* About Us Section */}
+      <AboutUs />
     </div>
   );
 } 

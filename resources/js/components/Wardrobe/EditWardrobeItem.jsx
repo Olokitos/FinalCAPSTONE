@@ -13,6 +13,7 @@ export default function EditWardrobeItem() {
     name: '',
     description: '',
     category: 'shirts',
+    subcategory: '',
     color: '',
     size: '',
     brand: '',
@@ -29,6 +30,7 @@ export default function EditWardrobeItem() {
         name: item.name || '',
         description: item.description || '',
         category: item.category || 'shirts',
+        subcategory: item.subcategory || '',
         color: item.color || '',
         size: item.size || '',
         brand: item.brand || '',
@@ -67,6 +69,7 @@ export default function EditWardrobeItem() {
           name: item.name || '',
           description: item.description || '',
           category: item.category || 'shirts',
+          subcategory: item.subcategory || '',
           color: item.color || '',
           size: item.size || '',
           brand: item.brand || '',
@@ -125,6 +128,11 @@ export default function EditWardrobeItem() {
       setIsLoading(false);
       return;
     }
+    if (formData.is_for_sale && (formData.price === '' || formData.price === null || formData.price === undefined)) {
+      alert('Please enter a price when the item is marked for sale.');
+      setIsLoading(false);
+      return;
+    }
 
     try {
       const formDataToSend = new FormData();
@@ -140,9 +148,9 @@ export default function EditWardrobeItem() {
       formDataToSend.append('condition', formData.condition);
       formDataToSend.append('is_for_sale', formData.is_for_sale ? '1' : '0');
       
-      // Only include price if item is for sale
-      if (formData.is_for_sale) {
-        formDataToSend.append('price', formData.price || '');
+      // Only include price if item is for sale and provided
+      if (formData.is_for_sale && formData.price !== '' && formData.price !== null && formData.price !== undefined) {
+        formDataToSend.append('price', formData.price);
       }
       
       // Only include image if a new one is selected
@@ -163,25 +171,34 @@ export default function EditWardrobeItem() {
         return;
       }
 
+      // Use POST with method override so Laravel parses multipart form data on update
+      formDataToSend.append('_method', 'PUT');
       const response = await fetch(`/api/wardrobe/${id}`, {
-        method: 'PUT',
+        method: 'POST',
         headers: {
           'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '',
+          'Accept': 'application/json',
+          'X-Requested-With': 'XMLHttpRequest'
         },
         body: formDataToSend
       });
 
       console.log('Response status:', response.status);
-      const responseData = await response.text();
-      console.log('Response data:', responseData);
+      const rawText = await response.text();
+      console.log('Response data:', rawText);
 
       if (response.ok) {
         console.log('Success! Navigating to wardrobe...');
         navigate('/wardrobe');
       } else {
         console.error('Error updating item. Status:', response.status);
-        console.error('Response:', responseData);
-        alert('Error updating item. Check console for details.');
+        console.error('Response:', rawText);
+        try {
+          const json = JSON.parse(rawText);
+          alert(json.message || 'Error updating item.');
+        } catch (e) {
+          alert('Error updating item. Check console for details.');
+        }
       }
     } catch (error) {
       console.error('Network error:', error);
@@ -276,8 +293,31 @@ export default function EditWardrobeItem() {
             >
               <option value="shirts">Shirts</option>
               <option value="pants">Pants</option>
+              <option value="shorts">Shorts</option>
               <option value="dresses">Dresses</option>
               <option value="skirts">Skirts</option>
+              <option value="jackets">Jackets</option>
+              <option value="sweaters">Sweaters</option>
+              <option value="hoodies">Hoodies</option>
+              <option value="blouses">Blouses</option>
+              <option value="tanks">Tank Tops</option>
+              <option value="jeans">Jeans</option>
+              <option value="trousers">Trousers</option>
+              <option value="shoes">Shoes</option>
+              <option value="sneakers">Sneakers</option>
+              <option value="boots">Boots</option>
+              <option value="sandals">Sandals</option>
+              <option value="heels">Heels</option>
+              <option value="accessories">Accessories</option>
+              <option value="bags">Bags</option>
+              <option value="jewelry">Jewelry</option>
+              <option value="hats">Hats</option>
+              <option value="scarves">Scarves</option>
+              <option value="belts">Belts</option>
+              <option value="underwear">Underwear</option>
+              <option value="sleepwear">Sleepwear</option>
+              <option value="sportswear">Sportswear</option>
+              <option value="swimwear">Swimwear</option>
             </select>
           </div>
 

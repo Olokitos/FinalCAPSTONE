@@ -57,6 +57,8 @@ export const AuthProvider = ({ children }) => {
       
       if (response.ok) {
         setUser(data.user);
+        // Auto refresh to reflect state across the app
+        setTimeout(() => window.location.reload(), 0);
         return { success: true, message: data.message };
       } else {
         return { success: false, message: data.message };
@@ -82,6 +84,8 @@ export const AuthProvider = ({ children }) => {
       
       if (response.ok) {
         setUser(data.user);
+        // Auto refresh after successful registration
+        setTimeout(() => window.location.reload(), 0);
         return { success: true, message: data.message };
       } else {
         return { success: false, message: data.message, errors: data.errors };
@@ -102,6 +106,8 @@ export const AuthProvider = ({ children }) => {
         },
       });
       setUser(null);
+      // Auto refresh after logout
+      setTimeout(() => window.location.reload(), 0);
     } catch (error) {
       console.error('Logout error:', error);
       setUser(null);

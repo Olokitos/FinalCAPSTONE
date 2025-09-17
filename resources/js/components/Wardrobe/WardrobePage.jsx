@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { Link, useNavigate } from 'react-router-dom';
+import WeatherWidget from './WeatherWidget';
+import OutfitRecommender from './OutfitRecommender';
 
 export default function WardrobePage() {
   const { user } = useAuth();
@@ -9,6 +11,7 @@ export default function WardrobePage() {
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
+  const [weatherData, setWeatherData] = useState(null);
 
   useEffect(() => {
     fetchWardrobeItems();
@@ -146,6 +149,9 @@ export default function WardrobePage() {
             gap: '12px',
             alignItems: 'center'
           }}>
+            <div style={{ minWidth: '180px' }}>
+              <WeatherWidget onWeatherUpdate={setWeatherData} />
+            </div>
             <button 
               onClick={() => navigate('/')}
               style={{
@@ -191,6 +197,9 @@ export default function WardrobePage() {
          maxWidth: '1200px',
          margin: '0 auto'
        }}>
+         
+         {/* Outfit Recommendations */}
+         <OutfitRecommender items={items} weatherData={weatherData} />
          
          {/* Filters and Search */}
          {items.length > 0 && (
@@ -249,8 +258,14 @@ export default function WardrobePage() {
                    <option value="not_for_sale">Not For Sale</option>
                    <option value="shirts">Shirts</option>
                    <option value="pants">Pants</option>
+                   <option value="shorts">Shorts</option>
                    <option value="dresses">Dresses</option>
                    <option value="skirts">Skirts</option>
+                   <option value="jackets">Jackets</option>
+                   <option value="sweaters">Sweaters</option>
+                   <option value="hoodies">Hoodies</option>
+                   <option value="shoes">Shoes</option>
+                   <option value="accessories">Accessories</option>
                  </select>
                </div>
                

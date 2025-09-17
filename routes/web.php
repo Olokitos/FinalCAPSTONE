@@ -3,6 +3,8 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\WardrobeController;
+use App\Http\Controllers\ContactController;
+use App\Http\Controllers\WeatherController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -22,3 +24,15 @@ Route::middleware('auth')->group(function () {
     Route::put('/api/wardrobe/{id}', [WardrobeController::class, 'update']);
     Route::delete('/api/wardrobe/{id}', [WardrobeController::class, 'destroy']);
 });
+
+// Contact Route
+Route::post('/api/contact', [ContactController::class, 'send']);
+
+// Weather proxy routes
+Route::get('/api/weather', [WeatherController::class, 'current']);
+Route::get('/api/geocode', [WeatherController::class, 'geocode']);
+
+// SPA fallback: serve React app for any non-API route
+Route::get('/{any}', function () {
+    return view('welcome');
+})->where('any', '^(?!api).*$');

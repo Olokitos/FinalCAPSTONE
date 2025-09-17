@@ -65,7 +65,7 @@ export default function Footer() {
               margin: 0
             }}>
               <li style={{ marginBottom: '8px' }}>
-                <Link to="/about" style={{
+                <Link to="/#about" style={{
                   color: '#bdc3c7',
                   textDecoration: 'none',
                   fontSize: '14px',
@@ -90,32 +90,7 @@ export default function Footer() {
                   Contact Us
                 </Link>
               </li>
-              <li style={{ marginBottom: '8px' }}>
-                <Link to="/careers" style={{
-                  color: '#bdc3c7',
-                  textDecoration: 'none',
-                  fontSize: '14px',
-                  transition: 'color 0.3s'
-                }}
-                onMouseEnter={(e) => e.target.style.color = '#ff4757'}
-                onMouseLeave={(e) => e.target.style.color = '#bdc3c7'}
-                >
-                  Careers
-                </Link>
-              </li>
-              <li style={{ marginBottom: '8px' }}>
-                <Link to="/press" style={{
-                  color: '#bdc3c7',
-                  textDecoration: 'none',
-                  fontSize: '14px',
-                  transition: 'color 0.3s'
-                }}
-                onMouseEnter={(e) => e.target.style.color = '#ff4757'}
-                onMouseLeave={(e) => e.target.style.color = '#bdc3c7'}
-                >
-                  Press
-                </Link>
-              </li>
+              
             </ul>
           </div>
 

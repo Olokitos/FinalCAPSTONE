@@ -146,8 +146,31 @@ export default function AddWardrobeItem() {
             >
               <option value="shirts">Shirts</option>
               <option value="pants">Pants</option>
+              <option value="shorts">Shorts</option>
               <option value="dresses">Dresses</option>
               <option value="skirts">Skirts</option>
+              <option value="jackets">Jackets</option>
+              <option value="sweaters">Sweaters</option>
+              <option value="hoodies">Hoodies</option>
+              <option value="blouses">Blouses</option>
+              <option value="tanks">Tank Tops</option>
+              <option value="jeans">Jeans</option>
+              <option value="trousers">Trousers</option>
+              <option value="shoes">Shoes</option>
+              <option value="sneakers">Sneakers</option>
+              <option value="boots">Boots</option>
+              <option value="sandals">Sandals</option>
+              <option value="heels">Heels</option>
+              <option value="accessories">Accessories</option>
+              <option value="bags">Bags</option>
+              <option value="jewelry">Jewelry</option>
+              <option value="hats">Hats</option>
+              <option value="scarves">Scarves</option>
+              <option value="belts">Belts</option>
+              <option value="underwear">Underwear</option>
+              <option value="sleepwear">Sleepwear</option>
+              <option value="sportswear">Sportswear</option>
+              <option value="swimwear">Swimwear</option>
             </select>
           </div>
 
