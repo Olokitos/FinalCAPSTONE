@@ -135,6 +135,25 @@ export default function Header() {
           alignItems: 'center',
           gap: '25px'
         }}>
+          {/* Browse Local Link */}
+          <Link to="/browse" style={{
+            display: 'flex',
+            alignItems: 'center',
+            fontSize: '14px',
+            color: '#333',
+            fontWeight: '500',
+            textDecoration: 'none',
+            padding: '8px 12px',
+            borderRadius: '6px',
+            transition: 'background-color 0.3s ease'
+          }}
+          onMouseEnter={(e) => e.target.style.backgroundColor = '#f8f9fa'}
+          onMouseLeave={(e) => e.target.style.backgroundColor = 'transparent'}
+          >
+            <ShoppingCart size={16} style={{ marginRight: '5px' }} />
+            Browse Local
+          </Link>
+
           {/* Categories Dropdown */}
           <div style={{
             position: 'relative',
@@ -292,7 +311,7 @@ export default function Header() {
                     }}>
                       Welcome, {user.first_name}!
                     </div>
-                                         <Link to="/profile" style={{
+                                         <Link to="/settings" style={{
                        display: 'flex',
                        alignItems: 'center',
                        padding: '12px 16px',

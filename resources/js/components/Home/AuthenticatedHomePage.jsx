@@ -67,7 +67,7 @@ export default function AuthenticatedHomePage() {
               Welcome to your personal marketplace dashboard
             </p>
           </div>
-                       <Link to="/profile" style={{
+                       <Link to="/settings" style={{
                color: '#ff4757',
                textDecoration: 'none',
                fontSize: '14px',

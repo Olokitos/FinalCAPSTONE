@@ -145,6 +145,7 @@ export default function AddWardrobeItem() {
               }}
             >
               <option value="shirts">Shirts</option>
+              <option value="polo">Polo Shirts</option>
               <option value="pants">Pants</option>
               <option value="shorts">Shorts</option>
               <option value="dresses">Dresses</option>
@@ -156,6 +157,17 @@ export default function AddWardrobeItem() {
               <option value="tanks">Tank Tops</option>
               <option value="jeans">Jeans</option>
               <option value="trousers">Trousers</option>
+              <option value="cargo_pants">Cargo Pants</option>
+              <option value="leggings">Leggings</option>
+              <option value="joggers">Joggers</option>
+              <option value="chinos">Chinos</option>
+              <option value="crop_tops">Crop Tops</option>
+              <option value="cardigans">Cardigans</option>
+              <option value="blazers">Blazers</option>
+              <option value="coats">Coats</option>
+              <option value="vests">Vests</option>
+              <option value="rompers">Rompers</option>
+              <option value="jumpsuits">Jumpsuits</option>
               <option value="shoes">Shoes</option>
               <option value="sneakers">Sneakers</option>
               <option value="boots">Boots</option>

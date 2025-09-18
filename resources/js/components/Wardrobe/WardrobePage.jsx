@@ -2,7 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { Link, useNavigate } from 'react-router-dom';
 import WeatherWidget from './WeatherWidget';
-import OutfitRecommender from './OutfitRecommender';
+import EnhancedOutfitRecommender from './EnhancedOutfitRecommender';
+import TrendingOutfits from './TrendingOutfits';
 
 export default function WardrobePage() {
   const { user } = useAuth();
@@ -198,8 +199,11 @@ export default function WardrobePage() {
          margin: '0 auto'
        }}>
          
-         {/* Outfit Recommendations */}
-         <OutfitRecommender items={items} weatherData={weatherData} />
+        {/* Trending Outfits */}
+        <TrendingOutfits items={items} weatherData={weatherData} />
+        
+        {/* AI Outfit Recommendations */}
+        <EnhancedOutfitRecommender items={items} weatherData={weatherData} />
          
          {/* Filters and Search */}
          {items.length > 0 && (

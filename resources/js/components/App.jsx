@@ -14,6 +14,10 @@ import Privacy from './Privacy';
 import Terms from './Terms';
 import Cookies from './Cookies';
 import Accessibility from './Accessibility';
+import UserPreferences from './UserPreferences';
+import UserSettings from './UserSettings';
+import BrowseLocal from './Marketplace/BrowseLocal';
+import MarketplaceDebug from './Debug/MarketplaceDebug';
 
 function AppContent() {
   const { user, loading } = useAuth();
@@ -65,11 +69,31 @@ function AppContent() {
           <Cookies />
         </Layout>
       } />
-      <Route path="/accessibility" element={
-        <Layout>
-          <Accessibility />
-        </Layout>
-      } />
+          <Route path="/accessibility" element={
+            <Layout>
+              <Accessibility />
+            </Layout>
+          } />
+          <Route path="/preferences" element={
+            <Layout>
+              <UserPreferences />
+            </Layout>
+          } />
+          <Route path="/settings" element={
+            <Layout>
+              <UserSettings />
+            </Layout>
+          } />
+          <Route path="/browse" element={
+            <Layout>
+              <BrowseLocal />
+            </Layout>
+          } />
+          <Route path="/debug" element={
+            <Layout>
+              <MarketplaceDebug />
+            </Layout>
+          } />
                    <Route path="/login" element={<Login />} />
              <Route path="/register" element={<Register />} />
                            <Route path="/wardrobe" element={<WardrobePage />} />
